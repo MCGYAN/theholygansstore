@@ -2,147 +2,263 @@ import sharp from 'sharp';
 import fs from 'fs';
 
 /**
- * Builds every logo/icon asset from public/logo-source.png.
- * The source is a single-colour logo on a flat background; luminance difference
- * from the background becomes the alpha mask, then each part is recoloured.
+ * Builds HolyGans logo variants from public/logo-source.png
+ * (white wordmark + burnt-orange globe on transparent).
+ * Also generates a leather-tan wordmark for cream backgrounds.
  */
 
-const SRC = 'public/logo-source.png';
-const NAVY = [20, 43, 74];
-const GOLD = [212, 175, 55];
-const WHITE = [255, 255, 255];
-const NAVY_HEX = '#142B4A';
-const GOLD_HEX = '#D4AF37';
+const SRC = fs.existsSync('public/logo-source.png')
+  ? 'public/logo-source.png'
+  : 'public/logo-source.jpg';
+
+const TAN = '#9B7655';
+const TAN_RGB = [155, 118, 85];
+const CREAM = '#F5F0E6';
+const ORANGE = '#D96B2B';
+const SAND = '#D8C9B5';
 
 if (!fs.existsSync(SRC)) {
   console.error(`Missing ${SRC}`);
   process.exit(1);
 }
 
-const { data: grey, info } = await sharp(SRC).greyscale().raw().toBuffer({ resolveWithObject: true });
-const W = info.width;
-const H = info.height;
+fs.mkdirSync('public/placeholders', { recursive: true });
 
-const bg = grey[0];
-let fg = bg;
-for (const v of grey) if (Math.abs(v - bg) > Math.abs(fg - bg)) fg = v;
-const lo = 1;
-const hi = Math.max(lo + 1, Math.round(Math.abs(fg - bg) * 0.5));
+/** Knock out near-black leftover backdrop if any (edge flood-fill). */
+async function ensureTransparent(input) {
+  const { data, info } = await sharp(input)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  const px = Buffer.from(data);
+  const isBg = (i) => {
+    const r = px[i];
+    const g = px[i + 1];
+    const b = px[i + 2];
+    const a = px[i + 3];
+    if (a < 8) return true;
+    return Math.max(r, g, b) < 28;
+  };
 
-const alpha = new Uint8ClampedArray(W * H);
-for (let i = 0; i < grey.length; i++) {
-  const d = Math.abs(grey[i] - bg);
-  alpha[i] = d <= lo ? 0 : d >= hi ? 255 : Math.round(((d - lo) / (hi - lo)) * 255);
-}
+  const seen = new Uint8Array(W * H);
+  const stack = [];
+  const push = (x, y) => {
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const idx = y * W + x;
+    if (seen[idx]) return;
+    const o = idx * 4;
+    if (!isBg(o)) return;
+    seen[idx] = 1;
+    stack.push(idx);
+  };
 
-/** Split the logo into horizontal bands separated by empty rows: monogram, wordmark, sub-line. */
-const bands = [];
-let start = -1;
-for (let y = 0; y <= H; y++) {
-  let filled = false;
-  if (y < H) for (let x = 0; x < W; x++) if (alpha[y * W + x] > 128) { filled = true; break; }
-  if (filled && start < 0) start = y;
-  if (!filled && start >= 0) { bands.push([start, y - 1]); start = -1; }
-}
-if (bands.length < 3) {
-  console.error(`Expected 3 bands (monogram, SHORO, VENTURES), found ${bands.length}`);
-  process.exit(1);
-}
-const [markBand, wordBand, subBand] = bands;
-
-function bandBox([y0, y1]) {
-  let x0 = W, x1 = -1;
-  for (let y = y0; y <= y1; y++) for (let x = 0; x < W; x++) {
-    if (alpha[y * W + x] > 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
+  for (let x = 0; x < W; x++) {
+    push(x, 0);
+    push(x, H - 1);
   }
-  return { left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
+  for (let y = 0; y < H; y++) {
+    push(0, y);
+    push(W - 1, y);
+  }
+
+  while (stack.length) {
+    const idx = stack.pop();
+    px[idx * 4 + 3] = 0;
+    const x = idx % W;
+    const y = (idx / W) | 0;
+    push(x + 1, y);
+    push(x - 1, y);
+    push(x, y + 1);
+    push(x, y - 1);
+  }
+
+  return sharp(px, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
 }
 
-/** RGBA buffer for a region, coloured per band. */
-function layer(box, colorForY) {
-  const out = Buffer.alloc(box.width * box.height * 4);
-  for (let y = 0; y < box.height; y++) {
-    const c = colorForY(box.top + y);
-    for (let x = 0; x < box.width; x++) {
-      const a = alpha[(box.top + y) * W + box.left + x];
-      const o = (y * box.width + x) * 4;
-      out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; out[o + 3] = a;
+/** Recolor near-white ink to leather tan; keep orange accents. */
+async function toTanWordmark(input) {
+  const { data, info } = await sharp(input)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const out = Buffer.from(data);
+  for (let i = 0; i < out.length; i += 4) {
+    const r = out[i];
+    const g = out[i + 1];
+    const b = out[i + 2];
+    const a = out[i + 3];
+    if (a < 8) continue;
+    // Keep burnt orange / warm accent pixels
+    if (r > 160 && g < 140 && b < 100) continue;
+    // Map light/white ink → leather tan, preserve alpha for soft edges
+    const lum = (r + g + b) / 3;
+    if (lum > 140 || Math.abs(r - g) < 25 && Math.abs(g - b) < 25 && lum > 90) {
+      out[i] = TAN_RGB[0];
+      out[i + 1] = TAN_RGB[1];
+      out[i + 2] = TAN_RGB[2];
     }
   }
-  return sharp(out, { raw: { width: box.width, height: box.height, channels: 4 } }).png().toBuffer();
-}
-
-const markBox = bandBox(markBand);
-const textBox = (() => {
-  const a = bandBox(wordBand), b = bandBox(subBand);
-  const left = Math.min(a.left, b.left);
-  return { left, top: a.top, width: Math.max(a.left + a.width, b.left + b.width) - left, height: b.top + b.height - a.top };
-})();
-const fullBox = (() => {
-  const left = Math.min(markBox.left, textBox.left);
-  const right = Math.max(markBox.left + markBox.width, textBox.left + textBox.width);
-  return { left, top: markBox.top, width: right - left, height: textBox.top + textBox.height - markBox.top };
-})();
-
-const palette = (main, sub) => (y) => (y >= subBand[0] ? sub : main);
-const light = palette(NAVY, GOLD);
-const dark = palette(WHITE, GOLD);
-
-const pad = (buf, p) => sharp(buf).extend({ top: p, bottom: p, left: p, right: p, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-
-/** Stacked logo exactly as designed. */
-const stackedLight = await pad(await layer(fullBox, light), 24);
-const stackedDark = await pad(await layer(fullBox, dark), 24);
-
-/** Horizontal lockup for the header: monogram left, wordmark right. */
-async function horizontal(colorFn) {
-  const mark = await layer(markBox, colorFn);
-  const text = await layer(textBox, colorFn);
-  const gap = Math.round(markBox.height * 0.18);
-  const width = markBox.width + gap + textBox.width;
-  const height = Math.max(markBox.height, textBox.height);
-  const img = await sharp({ create: { width, height, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([
-      { input: mark, left: 0, top: Math.round((height - markBox.height) / 2) },
-      { input: text, left: markBox.width + gap, top: Math.round((height - textBox.height) / 2) },
-    ])
+  return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } })
     .png()
     .toBuffer();
-  return pad(img, 16);
 }
 
-await sharp(stackedLight).toFile('public/logo.png');
-await sharp(await horizontal(light)).toFile('public/logo-header.png');
-await sharp(await horizontal(dark)).toFile('public/logo-header-light.png');
-await sharp(stackedDark).toFile('public/logo-footer.png');
+async function trimmed(buf) {
+  return sharp(buf)
+    .trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 0 })
+    .png()
+    .toBuffer();
+}
 
-const markNavy = await layer(markBox, () => NAVY);
-const markGold = await layer(markBox, () => GOLD);
-await sharp(await pad(markNavy, 16)).toFile('public/logo-mark.png');
+async function writeSized(buf, file, width, height) {
+  await sharp(buf)
+    .resize(width, height, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toFile(file);
+  console.log('wrote', file);
+}
 
-async function icon(size, file, inset = 0.18) {
-  const inner = Math.round(size * (1 - inset * 2));
-  const mark = await sharp(markGold).resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-  await sharp({ create: { width: size, height: size, channels: 4, background: NAVY_HEX } })
+const transparent = await ensureTransparent(await sharp(SRC).ensureAlpha().png().toBuffer());
+await sharp(transparent).toFile('public/logo-source.png');
+const whiteLogo = await trimmed(transparent);
+const tanLogo = await trimmed(await toTanWordmark(whiteLogo));
+
+// Cream-safe (tan) logos for header / light surfaces
+await writeSized(tanLogo, 'public/logo.png', 720, 480);
+await writeSized(tanLogo, 'public/logo-header.png', 560, 160);
+await writeSized(tanLogo, 'public/logo-mark.png', 256, 256);
+
+// White logos for dark / tan surfaces
+await writeSized(whiteLogo, 'public/logo-header-light.png', 560, 160);
+await writeSized(whiteLogo, 'public/logo-footer.png', 640, 420);
+await writeSized(whiteLogo, 'public/logo-white.png', 720, 480);
+
+async function icon(size, file) {
+  const mark = await sharp(whiteLogo)
+    .resize(Math.round(size * 0.72), Math.round(size * 0.72), {
+      fit: 'contain',
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+    .png()
+    .toBuffer();
+  await sharp({
+    create: { width: size, height: size, channels: 4, background: TAN },
+  })
     .composite([{ input: mark, gravity: 'center' }])
     .png()
     .toFile(file);
+  console.log('wrote', file);
 }
-await icon(512, 'public/icon-512.png', 0.2);
+
+await icon(512, 'public/icon-512.png');
 await icon(192, 'public/icon-192.png');
 await icon(180, 'public/apple-touch-icon.png');
-await icon(32, 'public/favicon.png', 0.1);
+await icon(32, 'public/favicon.png');
 fs.copyFileSync('public/favicon.png', 'public/favicon.ico');
 fs.copyFileSync('public/favicon.png', 'app/favicon.ico');
 
-const ogLogo = await sharp(stackedDark).resize(560, 330, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+const ogLogo = await sharp(tanLogo)
+  .resize(640, 360, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+  .png()
+  .toBuffer();
+
 const ogFrame = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="${GOLD_HEX}" stroke-opacity="0.35" stroke-width="2"/>
-  <text x="600" y="520" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="28" letter-spacing="10" fill="#F3F5F7" fill-opacity="0.85">STYLE THAT SPEAKS.</text>
+  <rect width="1200" height="630" fill="${CREAM}"/>
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="${SAND}" stroke-width="2"/>
+  <text x="600" y="540" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="28" letter-spacing="6" fill="${TAN}">STEP OUT. STAND APART.</text>
 </svg>`);
-await sharp({ create: { width: 1200, height: 630, channels: 4, background: NAVY_HEX } })
-  .composite([{ input: ogFrame, left: 0, top: 0 }, { input: ogLogo, left: 320, top: 105 }])
+
+await sharp(ogFrame)
+  .composite([{ input: ogLogo, left: 280, top: 90 }])
   .png()
   .toFile('public/og-image.png');
+console.log('wrote public/og-image.png');
 
-console.log('Logo assets generated from', SRC, { bands, size: [W, H] });
+function heroSvg(width, height, lines) {
+  const text = lines
+    .map(
+      (l) =>
+        `<text x="50%" y="${l.y}" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="${l.size}" font-weight="${l.weight || 700}" letter-spacing="${l.tracking || 2}" fill="${l.color || CREAM}">${l.text}</text>`
+    )
+    .join('\n');
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${SAND}"/>
+      <stop offset="55%" stop-color="${TAN}"/>
+      <stop offset="100%" stop-color="#8A684A"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <rect x="${width * 0.08}" y="${height * 0.72}" width="${width * 0.84}" height="2" fill="${ORANGE}" fill-opacity="0.7"/>
+  ${text}
+</svg>`);
+}
+
+await sharp(
+  heroSvg(1920, 1080, [
+    { text: 'THE HOLYGANS STORE', y: 430, size: 36, tracking: 10, color: ORANGE, weight: 600 },
+    { text: 'STEP OUT. STAND APART.', y: 530, size: 64, tracking: 4 },
+    { text: 'Replace this with a lifestyle footwear photo', y: 610, size: 26, tracking: 1, color: SAND, weight: 500 },
+  ])
+)
+  .jpeg({ quality: 85 })
+  .toFile('public/hero.jpg');
+
+await sharp(
+  heroSvg(1080, 1440, [
+    { text: 'THE HOLYGANS STORE', y: 620, size: 28, tracking: 8, color: ORANGE, weight: 600 },
+    { text: 'STEP OUT.', y: 720, size: 52, tracking: 3 },
+    { text: 'STAND APART.', y: 790, size: 52, tracking: 3 },
+    { text: 'Replace with a lifestyle photo', y: 880, size: 22, tracking: 1, color: SAND, weight: 500 },
+  ])
+)
+  .jpeg({ quality: 85 })
+  .toFile('public/hero-mobile.jpg');
+
+console.log('wrote public/hero.jpg, public/hero-mobile.jpg');
+
+function placeholderSvg(width, height, bg, title, subtitle) {
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+  <rect width="100%" height="100%" fill="${bg}"/>
+  <text x="50%" y="48%" text-anchor="middle" font-family="Sora, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="3" fill="${CREAM}">${title}</text>
+  <text x="50%" y="54%" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="22" fill="${ORANGE}">${subtitle}</text>
+</svg>`);
+}
+
+const tones = ['#9B7655', '#8A684A', '#A88460', '#B08E6A', '#9B7655', '#8A684A', '#A07C58', '#947050'];
+const products = [
+  ['product-01', 'EVERYDAY RUNNER'],
+  ['product-02', 'CITY LOW'],
+  ['product-03', 'COASTAL SLIDE'],
+  ['product-04', 'RIDGE SANDAL'],
+  ['product-05', 'SOFT CLOG'],
+  ['product-06', 'STUDIO CLOG'],
+  ['product-07', 'AVENUE CASUAL'],
+  ['product-08', 'WEEKEND SLIP-ON'],
+];
+
+for (let i = 0; i < products.length; i++) {
+  const [slug, title] = products[i];
+  await sharp(placeholderSvg(900, 1100, tones[i], title, 'Product photo coming soon'))
+    .jpeg({ quality: 82 })
+    .toFile(`public/placeholders/${slug}.jpg`);
+}
+
+const categories = [
+  ['sneakers', 'SNEAKERS', 'Make Every Step Count'],
+  ['sandals', 'SANDALS', 'Comfort Looks Good on You'],
+  ['clogs', 'CLOGS', 'Easy Style. Everyday Comfort.'],
+  ['casual', 'CASUAL', 'Your Everyday, Upgraded'],
+];
+
+for (let i = 0; i < categories.length; i++) {
+  const [slug, title, sub] = categories[i];
+  await sharp(placeholderSvg(900, 1100, tones[i + 1], title, sub))
+    .jpeg({ quality: 82 })
+    .toFile(`public/placeholders/${slug}.jpg`);
+}
+
+console.log('wrote public/placeholders/*');
+console.log('HolyGans logos generated (white + tan) from', SRC);

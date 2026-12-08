@@ -1,8 +1,8 @@
 {
-  "name": "shoro-ventures",
+  "name": "the-holygans-store",
   "version": "1.0.0",
-  "description": "Shoro Ventures, men's shoes and clothing. Style That Speaks.",
-  "author": "Shoro Ventures",
+  "description": "The HolyGans Store — men's footwear and lifestyle. Step Out. Stand Apart.",
+  "author": "The HolyGans Store",
   "license": "MIT",
   "homepage": "https://yourdomain.com",
   "repository": {
@@ -12,7 +12,7 @@
   "bugs": {
     "url": "https://github.com/YOUR_USERNAME/YOUR_REPO_NAME/issues"
   },
-  "keywords": ["ecommerce", "nextjs", "supabase", "storefront"],
+  "keywords": ["ecommerce", "nextjs", "supabase", "footwear", "holygans"],
   "private": true,
   "scripts": {
     "build": "next build",

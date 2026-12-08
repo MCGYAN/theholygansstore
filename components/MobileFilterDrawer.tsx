@@ -14,17 +14,17 @@ export default function MobileFilterDrawer({ isOpen, onClose }: MobileFilterDraw
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [selectedRating, setSelectedRating] = useState<number | null>(null);
 
-  const categories = ['Slip-Ons', 'Loafers', 'Knit Shoes', 'Clothing'];
+  const categories = ['Sneakers', 'Classic Shoes', 'Sandals & Slides', 'Clogs & Mules'];
   const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
   const colors = [
     { name: 'Black', hex: '#000000' },
     { name: 'White', hex: '#FFFFFF' },
-    { name: 'Red', hex: '#EF4444' },
-    { name: 'Blue', hex: '#3B82F6' },
-    { name: 'Green', hex: '#10B981' },
-    { name: 'Yellow', hex: '#F59E0B' },
-    { name: 'Pink', hex: '#EC4899' },
-    { name: 'Purple', hex: '#8B5CF6' }
+    { name: 'Navy', hex: '#1E3A5F' },
+    { name: 'Brown', hex: '#92400E' },
+    { name: 'Tan', hex: '#9B7655' },
+    { name: 'Sand', hex: '#D8C9B5' },
+    { name: 'Cream', hex: '#F5F0E6' },
+    { name: 'Orange', hex: '#D96B2B' },
   ];
 
   useEffect(() => {

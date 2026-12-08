@@ -7,10 +7,10 @@ import PageHero from '@/components/PageHero';
 export const revalidate = 0;
 
 const palette = [
-  { color: 'from-brand-plum/80 to-brand-dark', icon: 'ri-shopping-bag-3-line' },
-  { color: 'from-brand-rose/80 to-brand-plum', icon: 'ri-t-shirt-2-line' },
-  { color: 'from-brand-sage/70 to-brand-plum', icon: 'ri-sparkling-2-line' },
-  { color: 'from-brand-champagne/80 to-brand-rose', icon: 'ri-heart-3-line' },
+  { color: 'from-brand-plum/80 to-brand-dark', icon: 'ri-footprint-line' },
+  { color: 'from-brand-rose/80 to-brand-plum', icon: 'ri-sun-line' },
+  { color: 'from-brand-sage/70 to-brand-plum', icon: 'ri-home-smile-line' },
+  { color: 'from-brand-champagne/80 to-brand-rose', icon: 'ri-walk-line' },
   { color: 'from-brand-latte to-brand-rose/60', icon: 'ri-star-smile-line' },
   { color: 'from-brand-nude/80 to-brand-sage', icon: 'ri-store-3-line' },
 ];
@@ -51,7 +51,7 @@ export default async function CategoriesPage() {
       <PageHero
         eyebrow="Collections"
         title="Shop by Category"
-        subtitle="Shop slip-ons, loafers, knit shoes and clothing."
+        subtitle="Sneakers · Classic Shoes · Sandals & Slides · Clogs & Mules — find your fit fast."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

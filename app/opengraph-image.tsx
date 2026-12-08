@@ -6,7 +6,7 @@ export const alt = `${SITE_NAME} - ${SITE_TAGLINE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/** Dynamic OG image, customize colors/text in lib/site-brand.ts */
+/** Dynamic OG image — cream / tan / burnt orange */
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -18,15 +18,16 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(140deg, #1E3D66 0%, #142B4A 55%, #0B1A2E 100%)',
-          color: '#FFFFFF',
+          background: '#F5F0E6',
+          color: '#9B7655',
           fontFamily: 'system-ui, sans-serif',
+          border: '24px solid #D8C9B5',
         }}
       >
-        <div style={{ fontSize: 72, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>{SITE_NAME}</div>
-        <div style={{ width: 96, height: 4, marginTop: 24, background: '#D4AF37' }} />
-        <div style={{ fontSize: 32, marginTop: 24, color: '#D4AF37', letterSpacing: '0.2em', textTransform: 'uppercase' }}>{SITE_TAGLINE}</div>
-        <div style={{ fontSize: 24, marginTop: 14, color: '#F3F5F7' }}>{SITE_LOCATION_TAGLINE}</div>
+        <div style={{ fontSize: 58, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{SITE_NAME}</div>
+        <div style={{ width: 96, height: 3, marginTop: 24, background: '#D96B2B' }} />
+        <div style={{ fontSize: 28, marginTop: 24, color: '#D96B2B', letterSpacing: '0.18em', textTransform: 'uppercase' }}>{SITE_TAGLINE}</div>
+        <div style={{ fontSize: 20, marginTop: 14, color: '#9B7655' }}>{SITE_LOCATION_TAGLINE}</div>
       </div>
     ),
     { ...size }

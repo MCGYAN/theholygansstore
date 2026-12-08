@@ -6,20 +6,20 @@ import LazyImage from './LazyImage';
 import { useCart } from '@/context/CartContext';
 
 const COLOR_MAP: Record<string, string> = {
-  black: '#000000', white: '#FFFFFF', red: '#EF4444', blue: '#3B82F6',
-  navy: '#1E3A5F', green: '#22C55E', yellow: '#EAB308', orange: '#F97316',
-  pink: '#EC4899', purple: '#A855F7', brown: '#92400E', beige: '#D4C5A9',
-  grey: '#6B7280', gray: '#6B7280', cream: '#FFFDD0', teal: '#14B8A6',
-  maroon: '#800000', coral: '#FF7F50', burgundy: '#800020', olive: '#808000',
-  tan: '#D2B48C', khaki: '#C3B091', charcoal: '#36454F', ivory: '#FFFFF0',
-  gold: '#FFD700', silver: '#C0C0C0', rose: '#FF007F', lavender: '#E6E6FA',
-  mint: '#98FB98', peach: '#FFDAB9', wine: '#722F37', denim: '#1560BD',
-  nude: '#E3BC9A', camel: '#C19A6B', sage: '#BCB88A', rust: '#B7410E',
-  mustard: '#FFDB58', plum: '#8E4585', lilac: '#C8A2C8', stone: '#928E85',
-  sand: '#C2B280', taupe: '#483C32', mauve: '#E0B0FF', sky: '#87CEEB',
-  forest: '#228B22', cobalt: '#0047AB', emerald: '#50C878', scarlet: '#FF2400',
-  aqua: '#00FFFF', turquoise: '#40E0D0', indigo: '#4B0082', crimson: '#DC143C',
-  magenta: '#FF00FF', cyan: '#00FFFF', chocolate: '#7B3F00', coffee: '#6F4E37',
+  black: '#1E1E1E', white: '#F5F0E6', red: '#C45F26', blue: '#9B7655',
+  navy: '#9B7655', green: '#9B7655', yellow: '#D96B2B', orange: '#D96B2B',
+  pink: '#D96B2B', purple: '#9B7655', brown: '#9B7655', beige: '#D8C9B5',
+  grey: '#9B7655', gray: '#9B7655', cream: '#F5F0E6', teal: '#9B7655',
+  maroon: '#9B7655', coral: '#D96B2B', burgundy: '#9B7655', olive: '#9B7655',
+  tan: '#9B7655', khaki: '#D8C9B5', charcoal: '#9B7655', ivory: '#F5F0E6',
+  gold: '#D96B2B', silver: '#D8C9B5', rose: '#D96B2B', lavender: '#D8C9B5',
+  mint: '#D8C9B5', peach: '#D8C9B5', wine: '#9B7655', denim: '#9B7655',
+  nude: '#D8C9B5', camel: '#9B7655', sage: '#D8C9B5', rust: '#D96B2B',
+  mustard: '#D96B2B', plum: '#9B7655', lilac: '#D8C9B5', stone: '#D8C9B5',
+  sand: '#D8C9B5', taupe: '#9B7655', mauve: '#D8C9B5', sky: '#D8C9B5',
+  forest: '#9B7655', cobalt: '#9B7655', emerald: '#9B7655', scarlet: '#D96B2B',
+  aqua: '#D8C9B5', turquoise: '#D8C9B5', indigo: '#9B7655', crimson: '#D96B2B',
+  magenta: '#D96B2B', cyan: '#D8C9B5', chocolate: '#9B7655', coffee: '#9B7655',
 };
 
 export function getColorHex(colorName: string): string | null {
@@ -88,7 +88,7 @@ export default function ProductCard({
     <article className="group h-full flex flex-col boutique-card-hover">
       <Link
         href={`/product/${slug}`}
-        className="relative block aspect-[3/4] overflow-hidden rounded-xl mb-4 border border-brand-rose/10 bg-brand-latte/30 shadow-sm transition-shadow duration-500 ease-boutique active:shadow-boutique boutique-image-zoom md:rounded-2xl md:glass-card md:border-white/45 md:group-hover:shadow-boutique-glow"
+        className="relative block aspect-[3/4] overflow-hidden rounded-md mb-4 border border-brand-sand bg-brand-sand boutique-image-zoom group-hover:border-brand-tan transition-colors"
       >
         <LazyImage
           src={image}
@@ -96,35 +96,31 @@ export default function ProductCard({
           className="boutique-img-target w-full h-full object-cover object-top"
         />
 
-        <span className="boutique-image-vignette" aria-hidden />
-        <span className="boutique-image-shine" aria-hidden />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-brand-plum/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-active:opacity-100 group-hover:opacity-100 pointer-events-none" />
-
         <div className="absolute top-3 left-3 flex flex-col gap-2">
           {badge && (
-            <span className="glass-cream text-brand-plum border border-white/50 text-[10px] uppercase tracking-[0.18em] font-bold px-3 py-1.5 rounded-full">
+            <span className="bg-brand-cream text-brand-plum border border-brand-sand text-[10px] uppercase tracking-[0.18em] font-bold px-3 py-1.5 rounded-md">
               {badge}
             </span>
           )}
           {discount > 0 && (
-            <span className="bg-brand-plum text-brand-cream text-[10px] uppercase tracking-[0.18em] font-bold px-3 py-1.5 rounded-full">
+            <span className="bg-brand-rose text-brand-cream text-[10px] uppercase tracking-[0.18em] font-bold px-3 py-1.5 rounded-md">
               -{discount}%
             </span>
           )}
         </div>
 
         {!inStock && (
-          <div className="absolute inset-0 bg-brand-cream/70 backdrop-blur-[2px] flex items-center justify-center">
-            <span className="bg-brand-plum text-brand-cream px-5 py-2 rounded-full text-xs font-semibold tracking-wide uppercase">
+          <div className="absolute inset-0 bg-brand-cream/80 flex items-center justify-center">
+            <span className="bg-brand-tan text-brand-cream px-5 py-2 rounded-md text-xs font-semibold tracking-wide uppercase">
               Sold out
             </span>
           </div>
         )}
 
         {inStock && (
-          <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-boutique hidden lg:block">
+          <div className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 hidden lg:block">
             {hasVariants ? (
-              <span className="w-full glass-plum text-brand-cream py-3 rounded-full font-semibold text-sm shadow-boutique flex items-center justify-center gap-2">
+              <span className="w-full bg-brand-tan text-brand-cream py-3 font-semibold text-sm flex items-center justify-center gap-2">
                 <i className="ri-sparkling-2-line" />
                 View options
               </span>
@@ -134,7 +130,7 @@ export default function ProductCard({
                   e.preventDefault();
                   addToCart({ id, name, price, image, quantity: moq, slug, maxStock, moq });
                 }}
-                className="w-full bg-brand-plum text-brand-cream hover:bg-brand-dark py-3 rounded-full font-semibold text-sm shadow-boutique transition-all flex items-center justify-center gap-2"
+                className="w-full bg-brand-rose text-brand-cream hover:bg-brand-tan py-3 font-semibold text-sm transition-colors flex items-center justify-center gap-2"
               >
                 <i className="ri-shopping-bag-3-line" />
                 {moq > 1 ? `Add ${moq}` : 'Quick add'}

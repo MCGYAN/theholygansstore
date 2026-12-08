@@ -40,69 +40,84 @@ export default function Footer() {
   ].filter((s) => Boolean(s.href));
 
   return (
-    <footer className="relative mt-8 md:mt-12 bg-brand-plum text-brand-cream border-t border-brand-gold/20 rounded-t-[1.75rem] md:rounded-t-[2.5rem]">
+    <footer className="relative mt-10 md:mt-12 bg-brand-tan text-brand-cream border-t border-brand-sand">
       <div className="max-w-7xl mx-auto px-5 sm:px-6">
-        {/* Mobile layout */}
-        <div className="md:hidden pt-10 pb-6 space-y-8">
-          <div className="flex flex-col items-center text-center">
-            <Link href="/" className="inline-block mb-5">
+        {/* Mobile — calm brand layout with real breathing room */}
+        <div className="md:hidden pt-10 pb-8 space-y-8">
+          <div className="text-center">
+            <Link href="/" className="inline-block mb-4">
               <img
                 src={FOOTER_LOGO_PATH}
                 alt={siteName}
-                className="h-32 w-auto max-w-[240px] object-contain object-center"
+                className="h-20 w-auto max-w-[200px] mx-auto object-contain"
               />
             </Link>
-            <p className="font-serif text-lg text-brand-gold">{SITE_TAGLINE}</p>
+            <p className="font-serif text-base text-brand-gold">{SITE_TAGLINE}</p>
           </div>
 
-          <div className="rounded-2xl border border-brand-gold/25 bg-white/5 px-5 py-5 space-y-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-gold">Get In Touch</p>
-            <p className="text-sm text-brand-cream/70 leading-relaxed">{contactAddress}</p>
+          <div className="text-center space-y-2">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-cream/55">
+              Get In Touch
+            </p>
+            <p className="text-sm text-brand-cream/75 leading-relaxed">{contactAddress}</p>
             <a
               href={`tel:${CONTACT_PHONE}`}
-              className="inline-flex items-center gap-2 text-sm text-brand-cream hover:text-brand-gold transition-colors"
+              className="inline-flex items-center justify-center gap-2 text-sm text-brand-cream hover:text-brand-gold transition-colors"
             >
               <i className="ri-phone-line text-brand-gold" aria-hidden />
               {CONTACT_PHONE_DISPLAY}
             </a>
+            <a
+              href={`mailto:${contactEmail}`}
+              className="block text-sm text-brand-cream/75 hover:text-brand-gold transition-colors"
+            >
+              {contactEmail}
+            </a>
           </div>
 
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-gold mb-4">Shop</p>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-              {shopLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-brand-cream/80 py-1 hover:text-brand-gold transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
+          <div className="grid grid-cols-2 gap-8 text-left">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-gold mb-3">
+                Shop
+              </p>
+              <ul className="space-y-2.5">
+                {shopLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-brand-cream/80 hover:text-brand-gold transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-gold mb-4">Categories</p>
-            <div className="flex flex-wrap gap-2">
-              {SHOP_CATEGORIES.map((cat) => (
-                <Link
-                  key={cat.href}
-                  href={cat.href}
-                  className="text-xs px-3 py-1.5 rounded-full border border-brand-gold/30 text-brand-cream/80 hover:bg-white/10 hover:text-brand-gold transition-colors"
-                >
-                  {cat.label}
-                </Link>
-              ))}
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-gold mb-3">
+                Categories
+              </p>
+              <ul className="space-y-2.5">
+                {SHOP_CATEGORIES.map((cat) => (
+                  <li key={cat.href}>
+                    <Link
+                      href={cat.href}
+                      className="text-sm text-brand-cream/80 hover:text-brand-gold transition-colors"
+                    >
+                      {cat.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
           {socialLinks.length > 0 && (
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brand-gold mb-4 text-center">
+            <div className="text-center">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-gold mb-4">
                 Follow Us
               </p>
-              <div className="flex justify-center gap-4">
+              <div className="flex justify-center gap-3">
                 {socialLinks.map((social) => (
                   <a
                     key={social.label}
@@ -110,12 +125,9 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="flex flex-col items-center gap-1.5 min-w-[4.5rem]"
+                    className="w-11 h-11 rounded-md border border-brand-sand/45 flex items-center justify-center text-brand-cream hover:bg-brand-rose hover:border-brand-rose transition-colors"
                   >
-                    <span className="w-12 h-12 rounded-full border border-brand-gold/40 flex items-center justify-center text-lg text-brand-gold hover:bg-brand-gold hover:text-brand-plum transition-all">
-                      <i className={social.icon} />
-                    </span>
-                    <span className="text-[10px] text-brand-cream/50">{social.label}</span>
+                    <i className={`${social.icon} text-lg`} />
                   </a>
                 ))}
               </div>
@@ -168,7 +180,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-10 h-10 rounded-full border border-brand-gold/40 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-plum transition-all"
+                  className="w-10 h-10 rounded-md border border-brand-sand/50 flex items-center justify-center text-brand-cream hover:bg-brand-rose hover:border-brand-rose transition-all"
                 >
                   <i className={social.icon} />
                 </a>
@@ -177,8 +189,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-brand-gold/15 py-6 md:mt-4 md:pt-8 text-center text-xs text-brand-cream/45">
-          <p>&copy; {new Date().getFullYear()} {siteName}. All rights reserved.</p>
+        <div className="border-t border-brand-gold/15 py-5 md:py-6 md:pt-8 text-center text-xs text-brand-cream/45 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-6">
+          <p>
+            &copy; {new Date().getFullYear()} {siteName}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

@@ -12,19 +12,19 @@ interface MobileSearchOverlayProps {
 export default function MobileSearchOverlay({ isOpen, onClose }: MobileSearchOverlayProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [recentSearches, setRecentSearches] = useState([
-    'Slip-On',
-    'Loafer',
-    'Knit',
-    'Two-Tone'
+    'Sneakers',
+    'Classic Shoes',
+    'Sandals',
+    'Clogs',
   ]);
 
   const popularSearches = [
-    'Slip-Ons',
-    'Loafers',
-    'Knit Shoes',
-    'Clothing',
+    'Sneakers',
+    'Classic Shoes',
+    'Sandals & Slides',
+    'Clogs & Mules',
     'Black',
-    'Olive'
+    'Tan',
   ];
 
   const query = searchQuery.trim().toLowerCase();

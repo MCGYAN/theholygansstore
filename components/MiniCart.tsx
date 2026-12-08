@@ -29,13 +29,13 @@ export default function MiniCart({ isOpen, onClose }: MiniCartProps) {
   return (
     <>
       <div
-        className="fixed inset-0 bg-brand-plum/45 backdrop-blur-sm z-40 animate-fade-in-backdrop"
+        className="fixed inset-0 bg-brand-tan/40 z-40 animate-fade-in-backdrop"
         onClick={onClose}
         aria-hidden
       />
 
       <div className="fixed top-0 right-0 bottom-0 w-full max-w-md boutique-drawer z-50 animate-slide-in-right flex flex-col">
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/30 glass-cream">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-brand-sand bg-brand-cream">
           <div>
             <p className="boutique-section-eyebrow mb-0.5">Your bag</p>
             <h2 className="font-serif text-xl text-brand-plum">
@@ -124,7 +124,7 @@ export default function MiniCart({ isOpen, onClose }: MiniCartProps) {
               ))}
             </div>
 
-            <div className="border-t border-white/30 p-6 glass-frosted">
+            <div className="border-t border-brand-sand p-6 bg-brand-cream">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-sm text-brand-plum/70">Subtotal</span>
                 <span className="font-serif text-2xl text-brand-plum">GH₵{subtotal.toFixed(2)}</span>

@@ -13,7 +13,7 @@ const PRESET_COLOR_HEX: Record<string, string> = {
   red: '#EF4444',
   blue: '#3B82F6',
   navy: '#1E3A5F',
-  green: '#22C55E',
+  green: '#9B7655',
   yellow: '#EAB308',
   pink: '#EC4899',
   purple: '#A855F7',
@@ -24,7 +24,11 @@ const PRESET_COLOR_HEX: Record<string, string> = {
   maroon: '#800000',
   teal: '#14B8A6',
   cream: '#FFFDD0',
-  gold: '#D4AF37',
+  gold: '#D96B2B',
+  orange: '#D96B2B',
+  tan: '#9B7655',
+  sand: '#D8C9B5',
+  cream: '#F5F0E6',
   silver: '#C0C0C0',
 };
 

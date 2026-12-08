@@ -45,7 +45,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
         { name: 'Red', hex: '#EF4444' },
         { name: 'Blue', hex: '#3B82F6' },
         { name: 'Navy', hex: '#1E3A5F' },
-        { name: 'Green', hex: '#22C55E' },
+        { name: 'Tan', hex: '#9B7655' },
         { name: 'Yellow', hex: '#EAB308' },
         { name: 'Pink', hex: '#EC4899' },
         { name: 'Purple', hex: '#A855F7' },
@@ -56,7 +56,10 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
         { name: 'Maroon', hex: '#800000' },
         { name: 'Teal', hex: '#14B8A6' },
         { name: 'Cream', hex: '#FFFDD0' },
-        { name: 'Gold', hex: '#D4AF37' },
+        { name: 'Burnt Orange', hex: '#D96B2B' },
+        { name: 'Leather Tan', hex: '#9B7655' },
+        { name: 'Sand Beige', hex: '#D8C9B5' },
+        { name: 'Warm Cream', hex: '#F5F0E6' },
         { name: 'Silver', hex: '#C0C0C0' },
     ];
     const sizePresets = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];

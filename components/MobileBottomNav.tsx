@@ -57,7 +57,7 @@ export default function MobileBottomNav() {
           isStandalone ? 'pb-[max(0.75rem,env(safe-area-inset-bottom))]' : 'pb-3'
         }`}
       >
-        <div className="mobile-bottom-nav-glass mx-auto max-w-md grid grid-cols-5 p-1.5">
+        <div className="mx-auto max-w-md grid grid-cols-5 gap-0.5 rounded-md border border-brand-sand bg-brand-cream p-1.5">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
             const badge =
@@ -67,25 +67,25 @@ export default function MobileBottomNav() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex flex-col items-center justify-center gap-0.5 h-[3.4rem] rounded-[1.35rem] relative active:scale-95 transition-transform duration-200"
+                className="flex flex-col items-center justify-center gap-1 h-[3.25rem] rounded-md relative transition-colors duration-200"
                 aria-label={item.label}
                 aria-current={active ? 'page' : undefined}
               >
                 <span
-                  className={`relative flex items-center justify-center h-8 rounded-full transition-all duration-300 ease-boutique ${
-                    active ? 'w-12 bg-brand-plum text-brand-gold shadow-[0_4px_12px_rgba(20,43,74,0.3)]' : 'w-8 text-brand-plum/45'
+                  className={`relative flex items-center justify-center h-7 w-7 transition-colors duration-300 ${
+                    active ? 'text-brand-rose' : 'text-brand-plum/40'
                   }`}
                 >
-                  <i className={`${active ? item.iconActive : item.iconInactive} text-[19px] leading-none`} />
+                  <i className={`${active ? item.iconActive : item.iconInactive} text-[18px] leading-none`} />
                   {badge > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-brand-gold text-brand-plum text-[9px] font-bold rounded-full flex items-center justify-center ring-2 ring-white">
+                    <span className="absolute -top-1 -right-1.5 min-w-[15px] h-[15px] px-1 bg-brand-rose text-brand-cream text-[9px] font-bold rounded-md flex items-center justify-center">
                       {badge > 99 ? '99+' : badge}
                     </span>
                   )}
                 </span>
                 <span
-                  className={`text-[10px] tracking-wide transition-colors ${
-                    active ? 'text-brand-plum font-semibold' : 'text-brand-plum/45 font-medium'
+                  className={`text-[9px] tracking-wide transition-colors ${
+                    active ? 'text-brand-plum font-semibold' : 'text-brand-plum/40 font-medium'
                   }`}
                 >
                   {item.label}

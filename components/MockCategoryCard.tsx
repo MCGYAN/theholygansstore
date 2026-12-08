@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 
 type Props = {
   label: string;
@@ -12,46 +11,34 @@ type Props = {
 
 export default function MockCategoryCard({ label, href, image = '', index = 0 }: Props) {
   const hasImage = Boolean(image?.trim());
+  const imageSrc = hasImage ? `${image}${image.includes('?') ? '&' : '?'}v=2` : '';
 
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-[1.25rem] overflow-hidden bg-white shadow-[0_6px_20px_-6px_rgba(20,43,74,0.25)] transition-all duration-500 active:scale-[0.97] md:rounded-2xl md:shadow-sm md:glass-card md:border md:border-white/40 boutique-card-hover"
+      className="group flex flex-col overflow-hidden bg-brand-cream border border-brand-sand rounded-md transition-colors duration-300 hover:border-brand-tan"
     >
-      <div className="relative aspect-[3/4] bg-gradient-to-b from-[#EEF1F5] to-[#DDE3EB] boutique-image-zoom overflow-hidden">
+      <div className="relative aspect-[4/5] bg-brand-sand boutique-image-zoom overflow-hidden">
         {hasImage ? (
-          <Image
-            src={image}
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={imageSrc}
             alt={label}
-            fill
-            className="boutique-img-target object-contain px-4 pt-5 pb-[4.5rem] md:px-8 md:pt-8 md:pb-24 drop-shadow-[0_14px_18px_rgba(20,43,74,0.18)]"
-            sizes="(max-width: 768px) 50vw, 25vw"
+            className="boutique-img-target absolute inset-0 h-full w-full object-cover object-center"
+            loading="eager"
+            decoding="async"
           />
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 border-2 border-dashed border-brand-rose/20 m-3 rounded-xl bg-white/40">
-            <span className="font-serif text-2xl md:text-3xl text-brand-rose/25 tabular-nums">
+          <div className="absolute inset-0 flex items-center justify-center bg-brand-sand">
+            <span className="font-serif text-xl text-brand-rose/35 tabular-nums">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-brand-plum/40 text-center">Image coming soon</span>
           </div>
         )}
 
-        <div className="hidden md:flex absolute bottom-4 left-3 right-3 items-center justify-between gap-3 boutique-category-name-glass boutique-category-name-glass--overlay px-4 py-3">
-          <span className="font-serif text-lg md:text-xl text-brand-plum tracking-wide">{label}</span>
-          <span className="w-9 h-9 rounded-full bg-brand-rose/10 border border-brand-rose/25 flex items-center justify-center text-brand-rose shrink-0 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
-            <i className="ri-arrow-right-line" />
-          </span>
-        </div>
-
-        <div className="md:hidden absolute inset-x-0 bottom-0 p-3.5 flex items-end justify-between gap-2">
-          <div className="min-w-0">
-            <span className="block text-[9px] font-semibold uppercase tracking-[0.24em] text-brand-gold mb-1">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span className="block font-serif text-[1.05rem] leading-tight text-brand-plum truncate">{label}</span>
-          </div>
-          <span className="w-8 h-8 shrink-0 rounded-full bg-brand-plum flex items-center justify-center text-brand-gold">
-            <i className="ri-arrow-right-up-line text-sm" />
+        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-brand-tan/85 via-brand-tan/40 to-transparent px-3 pt-10 pb-3">
+          <span className="block font-serif text-base sm:text-lg md:text-xl text-brand-cream tracking-wide leading-snug">
+            {label}
           </span>
         </div>
       </div>

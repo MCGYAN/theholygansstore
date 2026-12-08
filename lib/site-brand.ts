@@ -1,18 +1,18 @@
 /**
- * Shoro Ventures, brand identity & site copy
+ * The HolyGans Store — brand identity & site copy
+ * Positioning: modern men's footwear and lifestyle retail.
  */
 
-export const SITE_NAME = 'Shoro Ventures';
-export const SITE_SHORT_NAME = 'Shoro';
+export const SITE_NAME = 'The HolyGans Store';
+export const SITE_SHORT_NAME = 'HolyGans';
 export const SITE_DESCRIPTION =
-  'Shoro Ventures is a modern fashion and lifestyle brand offering stylish shoes and clothing for men who value quality, comfort and a sharp appearance.';
-export const SITE_TAGLINE = 'Style That Speaks.';
-export const SITE_HERO_TAGLINE = 'Dressed with intent.';
-export const SITE_LOCATION_TAGLINE = "Men's Shoes & Clothing";
+  'Modern men\'s footwear and lifestyle retail. From everyday sneakers to effortless casual footwear, find the right pair for every version of you.';
+export const SITE_TAGLINE = 'Step Out. Stand Apart.';
+export const SITE_HERO_TAGLINE = 'Your style starts from the ground up.';
+export const SITE_LOCATION_TAGLINE = "Men's Footwear & Lifestyle";
 
-export const HERO_HEADLINE = 'Style That Speaks.';
-export const HERO_SUBHEADLINE =
-  'Quality shoes and clothing for men who show up looking sharp. Clean lines, premium comfort, a confident finish.';
+export const HERO_HEADLINE = 'Walk In. Own The Room.';
+export const HERO_SUBHEADLINE = 'The right pair changes how you show up.';
 
 export const SITE_URL = 'https://yourdomain.com';
 export const CONTACT_EMAIL = 'hello@yourdomain.com';
@@ -25,9 +25,10 @@ export const BUSINESS_ADDRESS = 'YOUR_STREET_ADDRESS, YOUR_CITY';
 export const BUSINESS_CITY = 'YOUR_CITY';
 export const BUSINESS_COUNTRY = 'Ghana';
 
-export const LOGO_VERSION = '3';
+export const LOGO_VERSION = '4';
 export const LOGO_PATH = `/logo.png?v=${LOGO_VERSION}`;
-export const HEADER_LOGO_PATH = `/logo-header.png?v=${LOGO_VERSION}`;
+/** Header uses the white wordmark on the leather-tan bar */
+export const HEADER_LOGO_PATH = `/logo-header-light.png?v=${LOGO_VERSION}`;
 export const HEADER_LOGO_LIGHT_PATH = `/logo-header-light.png?v=${LOGO_VERSION}`;
 export const FOOTER_LOGO_PATH = `/logo-footer.png?v=${LOGO_VERSION}`;
 
@@ -38,14 +39,31 @@ export function resolveSiteLogo(cmsValue?: string | null): string {
 }
 
 export const OG_IMAGE_PATH = '/og-image.png';
-export const HERO_IMAGE_VERSION = '4';
-export const HERO_IMAGE_PATH = `/hero.jpg?v=${HERO_IMAGE_VERSION}`;
+export const HERO_IMAGE_VERSION = '6';
+export const HERO_IMAGE_PATH = `/hero/slide-01.jpg?v=${HERO_IMAGE_VERSION}`;
+/** Hero autoplay interval in milliseconds */
+export const HERO_SLIDE_INTERVAL_MS = 2000;
 
 export const HERO_SLIDES = [
   {
-    src: `/hero.jpg?v=${HERO_IMAGE_VERSION}`,
-    mobileSrc: `/hero-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
-    alt: 'Shoro Ventures slip-on shoes, shirts, denim and a watch styled on sunlit stone steps',
+    src: `/hero/slide-01.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobileSrc: `/hero/mobile-01.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'Black and red sneakers — The HolyGans Store',
+  },
+  {
+    src: `/hero/slide-02.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobileSrc: `/hero/mobile-02.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'Sand beige clogs — The HolyGans Store',
+  },
+  {
+    src: `/hero/slide-03.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobileSrc: `/hero/mobile-03.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'Black slide sandals — The HolyGans Store',
+  },
+  {
+    src: `/hero/slide-04.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobileSrc: `/hero/mobile-04.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'Brown leather shoes — The HolyGans Store',
   },
 ] as const;
 
@@ -54,43 +72,43 @@ export const SOCIAL_FACEBOOK = '';
 export const SOCIAL_TIKTOK = '';
 export const SOCIAL_SNAPCHAT = '';
 
-export const DEFAULT_PRODUCT_BRAND = 'Shoro Ventures';
-export const CATALOG_PDF_PREFIX = 'shoro-ventures-catalog';
+export const DEFAULT_PRODUCT_BRAND = 'The HolyGans Store';
+export const CATALOG_PDF_PREFIX = 'holygans-catalog';
 
 export const SHOP_CATEGORIES = [
-  { label: 'Slip-Ons', href: '/shop?category=slip-ons' },
-  { label: 'Loafers', href: '/shop?category=loafers' },
-  { label: 'Knit Shoes', href: '/shop?category=knit-shoes' },
-  { label: 'Clothing', href: '/shop?category=clothing' },
+  { label: 'Sneakers', href: '/shop?category=sneakers' },
+  { label: 'Classic Shoes', href: '/shop?category=classic-shoes' },
+  { label: 'Sandals & Slides', href: '/shop?category=sandals' },
+  { label: 'Clogs & Mules', href: '/shop?category=clogs' },
 ] as const;
 
 export const CUSTOMER_REVIEWS = [
   {
-    text: 'The two-tone slip-ons were comfortable from day one. Wore them to the office and got compliments all week.',
+    text: 'Clean look, solid comfort. Wore them all day and still felt good. This is how everyday footwear should feel.',
     rating: 5,
   },
   {
-    text: 'The knit slip-ons are so light I forget I have them on. Fast delivery and the size was exactly right.',
+    text: 'Ordered on WhatsApp and got exactly what I expected. Fit was right, style was sharp.',
     rating: 5,
   },
   {
-    text: 'The olive loafers look even better in person. Solid sole, soft collar, great value for the price.',
+    text: 'Good shoes. Better presence. People noticed before I said a word.',
     rating: 5,
   },
   {
-    text: 'Ordered on WhatsApp, got my loafers the next day. Shoro is my go-to for shoes now.',
+    text: 'HolyGans is my go-to now. Easy to shop, easy to wear, and they look the part.',
     rating: 5,
   },
 ] as const;
 
-export const ABOUT_HEADLINE = 'Built For Men Who Mean Business';
+export const ABOUT_HEADLINE = 'The Art Of Stepping Out';
 export const ABOUT_BODY =
-  'Shoro Ventures brings together stylish shoes and clothing for men who value quality, comfort and a good appearance. We pair a clean, professional look with a bold contemporary edge, so whether you are heading to the office, an event or the weekend, you walk in looking the part. Order online, on WhatsApp, or visit us in store.';
+  'Footwear is more than something you wear. It is part of how you present yourself to the world. The HolyGans Store helps men look good, feel confident and express their personal style through versatile footwear — confident without arrogance, stylish without flash, modern without chasing every trend.';
 
+/** Brand colour system — use only these four */
 export const BRAND_COLORS = {
-  navy: '#142B4A',
-  gold: '#D4AF37',
-  white: '#FFFFFF',
-  lightGrey: '#F3F5F7',
-  charcoal: '#1E1E1E',
+  warmCream: '#F5F0E6',
+  burntOrange: '#D96B2B',
+  leatherTan: '#9B7655',
+  sandBeige: '#D8C9B5',
 } as const;

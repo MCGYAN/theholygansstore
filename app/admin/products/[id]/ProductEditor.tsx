@@ -18,7 +18,7 @@ export default function ProductEditor({ productId }: { productId: string }) {
   const [activeTab, setActiveTab] = useState('general');
 
   const variants = [
-    { id: 1, name: 'Forest Green', sku: 'LCB-FG-001', price: 289.00, stock: 15 },
+    { id: 1, name: 'Leather Tan', sku: 'LCB-TN-001', price: 289.00, stock: 15 },
     { id: 2, name: 'Charcoal Black', sku: 'LCB-CB-002', price: 289.00, stock: 8 },
     { id: 3, name: 'Cognac Brown', sku: 'LCB-CG-003', price: 299.00, stock: 12 }
   ];

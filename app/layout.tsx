@@ -21,7 +21,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#142B4A',
+  themeColor: '#9B7655',
 };
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || SITE_URL;
@@ -36,8 +36,11 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     SITE_NAME,
-    'online store',
-    'shop online',
+    'men\'s footwear',
+    'sneakers',
+    'sandals',
+    'clogs',
+    'casual shoes',
     BUSINESS_CITY,
     BUSINESS_COUNTRY,
   ].filter(Boolean),
@@ -118,12 +121,12 @@ export default function RootLayout({
     <html lang="en-GH">
       <head>
         {/* PWA Meta Tags */}
-        <meta name="theme-color" content="#142B4A" />
+        <meta name="theme-color" content="#9B7655" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="msapplication-TileColor" content="#142B4A" />
+        <meta name="msapplication-TileColor" content="#9B7655" />
         <meta name="msapplication-tap-highlight" content="no" />
 
         {/* FAVICON, add /public/favicon.ico and /public/apple-touch-icon.png */}
@@ -147,7 +150,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font -- App Router: fonts loaded in root layout apply to all pages */}
-        <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Great+Vibes&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
         {/* Structured Data - Organization + LocalBusiness */}
         <script

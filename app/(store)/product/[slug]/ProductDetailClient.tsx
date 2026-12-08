@@ -21,16 +21,16 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 // Map common color names to hex values for the swatch preview
 function colorNameToHex(name: string): string {
   const map: Record<string, string> = {
-    red: '#ef4444', blue: '#3b82f6', green: '#22c55e', yellow: '#eab308',
-    orange: '#f97316', purple: '#a855f7', pink: '#ec4899', black: '#111827',
-    white: '#ffffff', gray: '#6b7280', grey: '#6b7280', brown: '#92400e',
-    navy: '#1e3a5f', gold: '#d4a017', silver: '#c0c0c0', beige: '#f5f5dc',
-    maroon: '#800000', teal: '#14b8a6', coral: '#ff7f50', ivory: '#fffff0',
-    cream: '#fffdd0', burgundy: '#800020', lavender: '#e6e6fa', cyan: '#06b6d4',
-    magenta: '#d946ef', olive: '#84cc16', peach: '#ffcba4', mint: '#98f5e1',
-    rose: '#f43f5e', wine: '#722f37', charcoal: '#374151', sky: '#0ea5e9',
+    red: '#D96B2B', blue: '#9B7655', green: '#9B7655', yellow: '#D96B2B',
+    orange: '#D96B2B', purple: '#9B7655', pink: '#D96B2B', black: '#1E1E1E',
+    white: '#F5F0E6', gray: '#9B7655', grey: '#9B7655', brown: '#9B7655',
+    navy: '#9B7655', gold: '#D96B2B', silver: '#D8C9B5', beige: '#D8C9B5',
+    maroon: '#9B7655', teal: '#9B7655', coral: '#D96B2B', ivory: '#F5F0E6',
+    cream: '#F5F0E6', burgundy: '#9B7655', lavender: '#D8C9B5', cyan: '#D8C9B5',
+    magenta: '#D96B2B', olive: '#9B7655', peach: '#D8C9B5', mint: '#D8C9B5',
+    rose: '#D96B2B', wine: '#9B7655', charcoal: '#9B7655', sky: '#D8C9B5',
   };
-  return map[name.toLowerCase().trim()] || '#d1d5db';
+  return map[name.toLowerCase().trim()] || '#D8C9B5';
 }
 
 export default function ProductDetailClient({ slug }: { slug: string }) {

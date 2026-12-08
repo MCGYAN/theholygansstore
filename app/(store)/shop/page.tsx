@@ -229,10 +229,10 @@ function ShopContent() {
       <PageHero
         eyebrow={`${SITE_NAME} Collection`}
         title="The Edit"
-        subtitle="Shoes and clothing for men who value quality, comfort and a sharp appearance."
+        subtitle="Look sharp. Feel comfortable. Own every step."
       />
 
-      <div className="lg:hidden glass-cream border-b border-brand-rose/15 py-3 px-4 sticky top-16 z-30">
+      <div className="lg:hidden bg-brand-cream border-b border-brand-sand py-3 px-4 sticky top-16 z-30">
         <div className="flex justify-between items-center max-w-7xl mx-auto">
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
@@ -261,7 +261,7 @@ function ShopContent() {
                     </button>
                   </div>
 
-                  <div className="boutique-panel glass-frosted p-6 space-y-8 lg:!bg-transparent lg:!backdrop-blur-none lg:!border-0 lg:!shadow-none lg:p-0">
+                  <div className="boutique-panel p-6 space-y-8 lg:!bg-transparent lg:!border-0 lg:p-0">
                     <div>
                       <h3 className="boutique-section-eyebrow mb-4">Categories</h3>
                       <div className="space-y-1">

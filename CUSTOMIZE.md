@@ -1,6 +1,6 @@
 # Customization Checklist
 
-Shoro Ventures branding (name, colours, logo, copy, sample catalog) is applied. Search the codebase for `YOUR_`, `0000000000` and `yourdomain.com` to find what is left.
+The HolyGans Store branding (name, colours, logo, copy, sample footwear catalog) is applied. Search for `YOUR_`, `0000000000` and `yourdomain.com` for remaining placeholders.
 
 ## Identity
 
@@ -11,15 +11,15 @@ Shoro Ventures branding (name, colours, logo, copy, sample catalog) is applied. 
 
 ## Content
 
-- [ ] Swap the sample menswear products in `lib/mock-catalog.ts` for real stock and prices (used until Supabase is connected)
-- [ ] Replace the sample customer reviews in `lib/site-brand.ts` with real ones
+- [ ] Swap sample footwear in `lib/mock-catalog.ts` for real stock and prices
+- [ ] Replace sample customer reviews in `lib/site-brand.ts` with real ones
 - [ ] Review delivery prices, zones and timeframes in `app/(store)/shipping/page.tsx` and `app/(store)/faqs/page.tsx`
 - [ ] Review opening hours in `app/(store)/contact/page.tsx`
 
 ## Assets (see `/public/ASSETS_GUIDE.md`)
 
 - [x] Logo, icons, favicon and OG image (`npm run assets:logo`)
-- [ ] Replace `/public/hero.jpg` with a real lifestyle photo (currently a navy brand background)
+- [ ] Replace `/public/hero.jpg` and `/public/hero-mobile.jpg` with lifestyle footwear photography
 - [ ] Add product photos (via admin once Supabase is connected, or `image` fields in `lib/mock-catalog.ts`)
 
 ## Configuration

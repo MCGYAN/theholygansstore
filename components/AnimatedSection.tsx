@@ -81,45 +81,16 @@ export function AnimatedGrid({
   itemClassName = '',
   staggerDelay = 100
 }: AnimatedGridProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [visibleItems, setVisibleItems] = useState<boolean[]>([]);
-
   const childrenArray = React.Children.toArray(children);
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          childrenArray.forEach((_, index) => {
-            setTimeout(() => {
-              setVisibleItems(prev => {
-                const newState = [...prev];
-                newState[index] = true;
-                return newState;
-              });
-            }, index * staggerDelay);
-          });
-          observer.unobserve(container);
-        }
-      },
-      { threshold: 0.1, rootMargin: '50px' }
-    );
-
-    observer.observe(container);
-
-    return () => observer.unobserve(container);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- childrenArray identity changes every render; length + staggerDelay are sufficient
-  }, [childrenArray.length, staggerDelay]);
-
+  // Keep cards visible by default. Scroll-hide + horizontal rails was leaving
+  // category/product images stuck at opacity:0 in some viewports.
   return (
-    <div ref={containerRef} className={className}>
+    <div className={className}>
       {childrenArray.map((child, index) => (
         <div
           key={index}
-          className={`scroll-animate ${visibleItems[index] ? 'is-visible' : ''} ${itemClassName}`}
+          className={`scroll-animate is-visible ${itemClassName}`}
           style={{ transitionDelay: `${index * staggerDelay}ms` }}
         >
           {child}
