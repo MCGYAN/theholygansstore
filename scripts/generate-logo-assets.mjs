@@ -155,8 +155,24 @@ await icon(512, 'public/icon-512.png');
 await icon(192, 'public/icon-192.png');
 await icon(180, 'public/apple-touch-icon.png');
 await icon(32, 'public/favicon.png');
-fs.copyFileSync('public/favicon.png', 'public/favicon.ico');
-fs.copyFileSync('public/favicon.png', 'app/favicon.ico');
+await icon(32, 'app/icon.png');
+{
+  const png = fs.readFileSync('public/favicon.png');
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(1, 4);
+  const entry = Buffer.alloc(16);
+  entry[0] = 32;
+  entry[1] = 32;
+  entry.writeUInt16LE(1, 4);
+  entry.writeUInt16LE(32, 6);
+  entry.writeUInt32LE(png.length, 8);
+  entry.writeUInt32LE(22, 12);
+  const ico = Buffer.concat([header, entry, png]);
+  fs.writeFileSync('public/favicon.ico', ico);
+  fs.writeFileSync('app/favicon.ico', ico);
+}
 
 const ogLogo = await sharp(tanLogo)
   .resize(640, 360, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
