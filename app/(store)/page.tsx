@@ -43,7 +43,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-brand-cream">
       {/* Hero — portrait on mobile, 16:9 on desktop */}
-      <section className="relative w-full aspect-[4/5] max-h-[82svh] flex items-start overflow-hidden sm:aspect-[16/9] sm:max-h-none sm:items-end lg:items-center">
+      <section className="relative w-full aspect-[4/5] max-h-[82svh] flex items-center overflow-hidden sm:aspect-[16/9] sm:max-h-none">
         <HeroImageSlider slides={HERO_SLIDES} fullBleed intervalMs={HERO_SLIDE_INTERVAL_MS} />
         <div className="absolute inset-0 z-[2] pointer-events-none bg-brand-tan/10" aria-hidden />
         <div
@@ -51,7 +51,7 @@ export default function Home() {
           aria-hidden
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-7 pb-10 sm:pt-8 sm:pb-16 lg:pt-12 lg:pb-16">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
           <AnimatedSection className="max-w-[16.5rem] sm:max-w-xl text-left">
             <p className="text-[10px] font-semibold tracking-[0.28em] uppercase text-brand-cream mb-3 sm:mb-4">
               {SITE_LOCATION_TAGLINE}
